@@ -1,0 +1,486 @@
+/* ==========================
+   GLOBAL SETTINGS
+========================== */
+
+:root{
+    --bg:#0F172A;
+    --card:#1E293B;
+    --purple:#7C3AED;
+    --cyan:#06B6D4;
+    --white:#F8FAFC;
+    --text:#94A3B8;
+}
+
+.light-mode{
+    --bg:#F8FAFC;
+    --card:rgba(255,255,255,0.85);
+    --white:#0F172A;
+    --text:#475569;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:var(--bg);
+    color:var(--white);
+    overflow-x:hidden;
+    position:relative;
+    transition:0.5s ease;
+}
+
+/* ==========================
+   AURORA GLOWS
+========================== */
+
+.glow{
+    position:fixed;
+    border-radius:50%;
+    filter:blur(140px);
+    opacity:.25;
+    z-index:-1;
+    animation:floatingGlow 12s ease-in-out infinite;
+}
+
+.purple-glow{
+    width:450px;
+    height:450px;
+    background:#7C3AED;
+    top:-120px;
+    left:-120px;
+}
+
+.cyan-glow{
+    width:450px;
+    height:450px;
+    background:#06B6D4;
+    right:-120px;
+    bottom:-120px;
+}
+
+@keyframes floatingGlow{
+    0%{
+        transform:translateY(0px);
+    }
+    50%{
+        transform:translateY(30px);
+    }
+    100%{
+        transform:translateY(0px);
+    }
+}
+
+/* ==========================
+   BIRDS
+========================== */
+
+.birds-container{
+    position:fixed;
+    top:20px;
+    left:0;
+    width:100%;
+    height:120px;
+    pointer-events:none;
+    z-index:5;
+}
+
+.bird{
+    position:absolute;
+    animation:flyAcross linear infinite;
+}
+
+.bird svg{
+    width:100%;
+    height:100%;
+    fill:rgba(255,255,255,.85);
+    animation:wingFlap 1.2s ease-in-out infinite;
+}
+
+/* different sizes */
+
+.bird1{
+    width:45px;
+    top:10px;
+    animation-duration:35s;
+}
+
+.bird2{
+    width:35px;
+    top:35px;
+    animation-duration:42s;
+}
+
+.bird3{
+    width:50px;
+    top:15px;
+    animation-duration:38s;
+}
+
+.bird4{
+    width:30px;
+    top:60px;
+    animation-duration:45s;
+}
+
+.bird5{
+    width:40px;
+    top:20px;
+    animation-duration:40s;
+}
+
+.bird6{
+    width:28px;
+    top:55px;
+    animation-duration:47s;
+}
+
+.bird7{
+    width:38px;
+    top:30px;
+    animation-duration:36s;
+}
+
+/* different starting positions */
+
+.bird1{left:-10%;}
+.bird2{left:-25%;}
+.bird3{left:-40%;}
+.bird4{left:-55%;}
+.bird5{left:-70%;}
+.bird6{left:-85%;}
+.bird7{left:-100%;}
+
+@keyframes flyAcross{
+    from{
+        transform:translateX(0);
+    }
+    to{
+        transform:translateX(140vw);
+    }
+}
+
+@keyframes wingFlap{
+    0%{
+        transform:scaleY(1);
+    }
+    50%{
+        transform:scaleY(.85);
+    }
+    100%{
+        transform:scaleY(1);
+    }
+}
+
+/* ==========================
+   CENTER CONTAINER
+========================== */
+
+.auth-container{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+}
+
+.dashboard-container{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    gap:25px;
+    justify-content:center;
+    align-items:center;
+    padding:140px 20px 50px;
+}
+
+/* ==========================
+   GLASSMORPHISM
+========================== */
+
+.glass-card{
+    width:100%;
+    max-width:430px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(15px);
+    -webkit-backdrop-filter:blur(15px);
+
+    border:1px solid rgba(255,255,255,.1);
+
+    border-radius:20px;
+
+    box-shadow:
+        0 8px 32px rgba(0,0,0,.35);
+
+    padding:35px;
+
+    transition:.4s ease;
+
+    animation:cardAppear .9s ease;
+}
+
+.glass-card:hover{
+    transform:translateY(-4px);
+}
+
+.dashboard-card{
+    max-width:650px;
+}
+
+@keyframes cardAppear{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* ==========================
+   TEXT
+========================== */
+
+h1{
+    color:var(--white);
+    text-align:center;
+    margin-bottom:10px;
+    font-size:2rem;
+}
+
+h2{
+    margin-bottom:15px;
+}
+
+.subtitle{
+    text-align:center;
+    color:var(--text);
+    margin-bottom:30px;
+}
+
+p{
+    color:var(--text);
+    line-height:1.7;
+}
+
+/* ==========================
+   INPUTS
+========================== */
+
+.input-group{
+    margin-bottom:18px;
+}
+
+input{
+    width:100%;
+    padding:14px 16px;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:rgba(255,255,255,.06);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    color:var(--white);
+
+    outline:none;
+
+    transition:.3s;
+}
+
+input:focus{
+    border-color:var(--cyan);
+
+    box-shadow:
+    0 0 20px rgba(6,182,212,.25);
+}
+
+input::placeholder{
+    color:#94A3B8;
+}
+
+/* ==========================
+   PASSWORD
+========================== */
+
+.password-box{
+    position:relative;
+}
+
+.toggle-password{
+    position:absolute;
+    right:15px;
+    top:50%;
+    transform:translateY(-50%);
+    cursor:pointer;
+    user-select:none;
+}
+
+/* ==========================
+   PASSWORD STRENGTH
+========================== */
+
+.strength-container{
+    margin-bottom:20px;
+}
+
+.strength-bar{
+    width:100%;
+    height:8px;
+    background:rgba(255,255,255,.08);
+    border-radius:30px;
+    overflow:hidden;
+}
+
+#strengthFill{
+    width:0%;
+    height:100%;
+    border-radius:30px;
+    transition:.4s;
+}
+
+#strengthText{
+    margin-top:8px;
+    font-size:.9rem;
+}
+
+/* ==========================
+   BUTTONS
+========================== */
+
+.gradient-btn{
+    width:100%;
+    border:none;
+
+    padding:14px;
+
+    border-radius:14px;
+
+    color:white;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    background:
+    linear-gradient(
+        135deg,
+        #7C3AED,
+        #06B6D4
+    );
+
+    transition:.35s ease;
+
+    box-shadow:
+    0 0 20px rgba(124,58,237,.25);
+}
+
+.gradient-btn:hover{
+    transform:scale(1.03);
+
+    box-shadow:
+    0 0 35px rgba(6,182,212,.45);
+}
+
+/* ==========================
+   LINKS
+========================== */
+
+.links{
+    margin-top:20px;
+
+    display:flex;
+    justify-content:space-between;
+    gap:15px;
+}
+
+.links a{
+    color:var(--cyan);
+    text-decoration:none;
+    font-size:.9rem;
+}
+
+.links a:hover{
+    text-decoration:underline;
+}
+
+/* ==========================
+   THEME BUTTON
+========================== */
+
+.theme-toggle{
+    position:fixed;
+
+    top:25px;
+    right:25px;
+
+    width:50px;
+    height:50px;
+
+    border:none;
+
+    border-radius:50%;
+
+    cursor:pointer;
+
+    z-index:50;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(10px);
+
+    color:white;
+
+    font-size:18px;
+
+    transition:.3s;
+}
+
+.theme-toggle:hover{
+    transform:scale(1.1);
+}
+
+/* ==========================
+   FORGOT PASSWORD
+========================== */
+
+.recovery-result{
+    margin-top:20px;
+    text-align:center;
+    font-weight:500;
+}
+
+/* ==========================
+   RESPONSIVE
+========================== */
+
+@media(max-width:768px){
+
+    .glass-card{
+        padding:25px;
+    }
+
+    h1{
+        font-size:1.7rem;
+    }
+
+    .links{
+        flex-direction:column;
+        align-items:center;
+    }
+
+    .theme-toggle{
+        width:45px;
+        height:45px;
+    }
+}

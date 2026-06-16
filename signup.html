@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Midnight Aurora | Sign Up</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Aurora Background -->
+    <div class="glow purple-glow"></div>
+    <div class="glow cyan-glow"></div>
+
+    <!-- Birds -->
+    <div class="birds-container">
+
+        <div class="bird bird1"><svg viewBox="0 0 64 64"><path d="M5 35 C15 15,30 15,32 35 C34 15,49 15,59 35 C48 25,38 25,32 32 C26 25,16 25,5 35Z"/></svg></div>
+
+        <div class="bird bird2"><svg viewBox="0 0 64 64"><path d="M5 35 C15 15,30 15,32 35 C34 15,49 15,59 35 C48 25,38 25,32 32 C26 25,16 25,5 35Z"/></svg></div>
+
+        <div class="bird bird3"><svg viewBox="0 0 64 64"><path d="M5 35 C15 15,30 15,32 35 C34 15,49 15,59 35 C48 25,38 25,32 32 C26 25,16 25,5 35Z"/></svg></div>
+
+        <div class="bird bird4"><svg viewBox="0 0 64 64"><path d="M5 35 C15 15,30 15,32 35 C34 15,49 15,59 35 C48 25,38 25,32 32 C26 25,16 25,5 35Z"/></svg></div>
+
+        <div class="bird bird5"><svg viewBox="0 0 64 64"><path d="M5 35 C15 15,30 15,32 35 C34 15,49 15,59 35 C48 25,38 25,32 32 C26 25,16 25,5 35Z"/></svg></div>
+
+        <div class="bird bird6"><svg viewBox="0 0 64 64"><path d="M5 35 C15 15,30 15,32 35 C34 15,49 15,59 35 C48 25,38 25,32 32 C26 25,16 25,5 35Z"/></svg></div>
+
+        <div class="bird bird7"><svg viewBox="0 0 64 64"><path d="M5 35 C15 15,30 15,32 35 C34 15,49 15,59 35 C48 25,38 25,32 32 C26 25,16 25,5 35Z"/></svg></div>
+
+    </div>
+
+    <!-- Theme Toggle -->
+    <button id="themeToggle" class="theme-toggle">
+        🌙
+    </button>
+
+    <!-- Signup Card -->
+    <div class="auth-container">
+
+        <div class="glass-card signup-card">
+
+            <h1>Create Account</h1>
+
+            <p class="subtitle">
+                Join the Midnight Aurora experience
+            </p>
+
+            <form id="signupForm">
+
+                <div class="input-group">
+                    <input
+                        type="text"
+                        id="signupName"
+                        placeholder="Full Name"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+                    <input
+                        type="email"
+                        id="signupEmail"
+                        placeholder="Email Address"
+                        required
+                    >
+                </div>
+
+                <div class="input-group password-box">
+
+                    <input
+                        type="password"
+                        id="signupPassword"
+                        placeholder="Password"
+                        required
+                    >
+
+                    <span
+                        class="toggle-password"
+                        onclick="togglePassword('signupPassword', this)"
+                    >
+                        👁
+                    </span>
+
+                </div>
+
+                <!-- Password Strength -->
+
+                <div class="strength-container">
+
+                    <div class="strength-bar">
+                        <div id="strengthFill"></div>
+                    </div>
+
+                    <p id="strengthText">
+                        Password Strength
+                    </p>
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="gradient-btn"
+                >
+                    Create Account
+                </button>
+
+            </form>
+
+            <div class="links">
+
+                <a href="login.html">
+                    Already have an account?
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
